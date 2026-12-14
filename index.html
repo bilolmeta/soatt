@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soat — O‘zbekiston vaqti, sekundomer va taymer</title>
+<meta name="description" content="O‘zbekiston vaqti bo‘yicha soat, sekundomer va taymer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Vaqt</div>
+  <nav class="tabs" role="tablist" aria-label="Bo‘limlar">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="soat" id="t-soat">Soat</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sekundomer" id="t-sekundomer">Sekundomer</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="taymer" id="t-taymer">Taymer</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- SOAT -->
+<section class="panel" id="p-soat" role="tabpanel" aria-labelledby="t-soat">
+  <div class="card clock-card">
+    <div class="analog">
+      <svg viewBox="-110 -110 220 220" id="analog" role="img" aria-label="Analog soat">
+        <circle r="104" class="face"/>
+        <g id="ticks"></g>
+        <line id="h-hand" class="hand hour" x1="0" y1="6" x2="0" y2="-50"/>
+        <line id="m-hand" class="hand min" x1="0" y1="8" x2="0" y2="-76"/>
+        <line id="s-hand" class="hand sec" x1="0" y1="14" x2="0" y2="-88"/>
+        <circle r="5" class="pin"/>
+      </svg>
+    </div>
+    <div class="digital">
+      <p class="zone">Toshkent · O‘zbekiston vaqti (UTC+5)</p>
+      <div class="time" id="clock-time" aria-live="off">00:00:00</div>
+      <p class="date" id="clock-date">—</p>
+      <p class="day-part" id="day-part"></p>
+    </div>
+  </div>
+</section>
+
+<!-- SEKUNDOMER -->
+<section class="panel" id="p-sekundomer" role="tabpanel" aria-labelledby="t-sekundomer" hidden>
+  <div class="card">
+    <div class="big" id="sw-display">00:00.00</div>
+    <div class="btns">
+      <button class="btn primary" id="sw-toggle" type="button">Boshlash</button>
+      <button class="btn" id="sw-lap" type="button" disabled>Aylanish</button>
+      <button class="btn ghost" id="sw-reset" type="button">Tozalash</button>
+    </div>
+    <div class="laps-wrap">
+      <table class="laps" id="laps-table" hidden>
+        <thead><tr><th>№</th><th>Aylanish vaqti</th><th>Umumiy vaqt</th></tr></thead>
+        <tbody id="laps"></tbody>
+      </table>
+      <p class="hint" id="laps-hint">Aylanishlar shu yerda ko‘rinadi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAYMER -->
+<section class="panel" id="p-taymer" role="tabpanel" aria-labelledby="t-taymer" hidden>
+  <div class="card timer-card" id="timer-card">
+    <div class="ring-box">
+      <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" class="ring-bg"/>
+        <circle cx="100" cy="100" r="90" class="ring-fg" id="ring-fg"/>
+      </svg>
+      <div class="ring-text">
+        <div class="big small" id="tm-display">00:05:00</div>
+        <p class="hint" id="tm-msg">Vaqtni tanlang</p>
+      </div>
+    </div>
+    <div class="inputs" id="tm-inputs">
+      <label>Soat<input id="in-h" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+      <label>Daqiqa<input id="in-m" type="number" min="0" max="59" value="5" inputmode="numeric"></label>
+      <label>Soniya<input id="in-s" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+    </div>
+    <div class="presets" id="presets">
+      <button class="chip" type="button" data-sec="60">1 daqiqa</button>
+      <button class="chip" type="button" data-sec="300">5 daqiqa</button>
+      <button class="chip" type="button" data-sec="600">10 daqiqa</button>
+      <button class="chip" type="button" data-sec="900">15 daqiqa</button>
+      <button class="chip" type="button" data-sec="1800">30 daqiqa</button>
+    </div>
+    <div class="btns">
+      <button class="btn primary" id="tm-toggle" type="button">Boshlash</button>
+      <button class="btn ghost" id="tm-reset" type="button">Tozalash</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">Soat O‘zbekiston vaqti bo‘yicha (Asia/Tashkent) ko‘rsatiladi. Aniqlik qurilmangiz vaqtiga bog‘liq.</footer>
+<script>
+window.addEventListener("error",function(e){var d=document.getElementById("err")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"err"}));d.textContent="Xatolik: "+e.message;});
+window.addEventListener("load",function(){if(typeof showTab!=="function"){var d=document.createElement("div");d.id="err";d.textContent="script.js yuklanmadi. index.html, style.css va script.js bitta papkada va aynan shu nomlarda bo‘lishi kerak.";document.body.appendChild(d);}});
+</script>
+<script src="script.js"></script>
+</body>
+</html>
